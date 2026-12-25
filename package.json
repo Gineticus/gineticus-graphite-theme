@@ -1,0 +1,44 @@
+{
+  "name": "gineticus-graphite-theme",
+  "displayName": "Gineticus Graphite Theme",
+  "description": "A graphite theme for VS Code with the ice-blue accents, gold highlights and dark panels of PoeCrafter and PoeRedux.",
+  "version": "0.0.9",
+  "publisher": "Gineticus",
+  "author": "Gineticus",
+  "icon": "assets/graphite-fish.png",
+  "galleryBanner": {
+    "color": "#18191c",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "graphite",
+    "ice blue",
+    "PoeCrafter",
+    "PoeRedux"
+  ],
+  "files": [
+    "themes/gineticus-graphite-color-theme.json",
+    "assets/graphite-fish.png",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/theme.test.cjs",
+    "package": "npm test && npx --yes @vscode/vsce@3.6.2 package --no-dependencies --skip-license --allow-missing-repository"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Gineticus Graphite Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/gineticus-graphite-color-theme.json"
+      }
+    ]
+  }
+}

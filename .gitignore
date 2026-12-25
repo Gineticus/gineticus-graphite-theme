@@ -1,0 +1,8 @@
+node_modules/
+*.vsix
+.vscode-test/
+.impeccable/
+
+# Earlier icon drafts kept locally
+/assets/icon.png
+/assets/icon.svg
