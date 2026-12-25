@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.10
+
+- Match the title bar to the window frame and inactive tabs, including when the window loses focus.
+- Use the editor background for the terminal and bottom panel so the selected tab stands out like an open file.
+
 ## 0.0.9
 
 - Add a hand-painted graphite fish with a gold tail as the extension icon.

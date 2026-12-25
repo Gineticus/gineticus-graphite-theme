@@ -28,9 +28,9 @@ function checkContrast(label, foreground, background, minimum = 4.5) {
   assert.ok(ratio >= minimum, `${label} has contrast ${ratio.toFixed(2)}:1, expected at least ${minimum}:1`)
 }
 
-test('Graphite keeps the original surfaces and uses softer foregrounds', () => {
+test('Graphite keeps its reference surfaces and softer foregrounds', () => {
   const roles = {
-    '#121316': ['activityBar.background', 'statusBar.background', 'terminal.background'],
+    '#121316': ['activityBar.background', 'statusBar.background', 'editorGroupHeader.tabsBackground'],
     '#18191c': ['editor.background', 'sideBar.background'],
     '#1f2024': ['editorWidget.background', 'editor.lineHighlightBackground'],
     '#2a2c31': ['editorGroupHeader.tabsBorder', 'activityBar.activeBackground'],
@@ -46,6 +46,32 @@ test('Graphite keeps the original surfaces and uses softer foregrounds', () => {
   }
   for (const [hex, keys] of Object.entries(roles)) {
     for (const key of keys) assert.equal(colors[key], hex, key)
+  }
+})
+
+test('the title bar blends into the frame and inactive tabs in both window states', () => {
+  const strip = colors['editorGroupHeader.tabsBackground']
+  for (const key of [
+    'titleBar.activeBackground', 'titleBar.inactiveBackground', 'titleBar.border',
+    'modernUI.shellBackground', 'modernUI.inactiveShellBackground',
+    'tab.inactiveBackground', 'modernEditorTab.inactiveBackground'
+  ]) {
+    assert.equal(colors[key], strip, key)
+  }
+  assert.notEqual(colors['commandCenter.background'], strip)
+})
+
+test('the active panel tab joins the terminal like an active editor tab', () => {
+  const panel = colors['panel.background']
+  const strip = colors['editorGroupHeader.tabsBackground']
+  assert.equal(panel, colors['editor.background'])
+  assert.equal(colors['terminal.background'], panel)
+  assert.equal(colors['terminalCursor.background'], panel)
+  assert.notEqual(panel, strip)
+  for (const [state, background] of [['active', panel], ['inactive', strip]]) {
+    const label = colors['panelTitle.' + state + 'Foreground']
+    assert.equal(label, colors['tab.' + state + 'Foreground'])
+    checkContrast(state + ' panel tab', label, rgb(background))
   }
 })
 

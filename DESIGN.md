@@ -8,8 +8,8 @@ The reference colors come from PoeCrafter's `UI/Theme/Palette.axaml` and PoeRedu
 
 | Role in VS Code | Color | Reference |
 | --- | --- | --- |
-| Activity bar, status bar and terminal | `#121316` | Deep |
-| Editor, active editor tab and Explorer | `#18191C` | Stage |
+| Title bar, window frame, inactive tabs, activity bar and status bar | `#121316` | Deep |
+| Editor, active tabs, Explorer, bottom panel and terminal | `#18191C` | Stage |
 | Widgets, current line and hover on inactive tabs and icons | `#1F2024` | Panel |
 | Secondary buttons | `#25272C` | Raised |
 | Active editor tab label and outline | `#DDE0E6`, `#2A2C31` | Softened Text, Hairline |
