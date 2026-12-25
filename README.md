@@ -2,6 +2,10 @@
 
 Gineticus Graphite brings the colors of PoeCrafter and PoeRedux to Visual Studio Code. The active tab blends into the editor. Ice blue marks keyboard focus and the cursor.
 
+[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Gineticus.gineticus-graphite-theme)
+
+![C# code in Gineticus Graphite with the Explorer on the right, muted comments and Git file colors](assets/preview.png)
+
 ## Use Graphite
 
 1. Open **Extensions** in VS Code and search for `Gineticus Graphite Theme`.
